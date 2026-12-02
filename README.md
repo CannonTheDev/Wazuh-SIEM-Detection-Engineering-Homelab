@@ -1,0 +1,68 @@
+# Wazuh-SIEM-Detection-Engineering-Homelab
+End-to-end cybersecurity detection engineering homelab using Wazuh SIEM, Active Directory, Windows event logs, custom detection rules, incident validation, and false-positive tuning.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Windows Server 2022 / Active Directory"] --> B["Wazuh Windows agent"]
+    B --> C["Wazuh manager on Ubuntu"]
+    C --> D["Wazuh indexer"]
+    D --> E["Wazuh dashboard / Threat Hunting"]
+```
+
+The lab conversation reports Ubuntu networking, Wazuh installation, and Windows Server 2022 agent deployment as complete. The diagram shows the logical data flow. Component versions, installation flags, and network addresses were unavailable in the record.
+
+## Installation and Windows collection
+
+1. Install the Wazuh server, indexer, and dashboard following the [Wazuh quickstart](https://documentation.wazuh.com/current/quickstart.html). Confirm that the dashboard is accessible and the central services are healthy.
+2. In the dashboard, deploy a Windows agent using the manager address for your lab. Start the service and confirm the agent is **Active**. See [Wazuh Windows agent installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-windows.html).
+3. Enable Success and Failure for the Windows **Audit Logon** subcategory through the applicable audit policy. Enable **Turn on PowerShell Script Block Logging** under Computer Configuration → Administrative Templates → Windows Components → Windows PowerShell.
+4. Review the agent’s `ossec.conf` under `C:\Program Files (x86)\ossec-agent\`. Within its existing `<ossec_config>` block, confirm the Security subscription and add the PowerShell channel if absent. Preserve any existing Security XPath filter and check that it allows both authentication event IDs. The following is a reference fragment.
+
+```xml
+<localfile>
+  <location>Security</location>
+  <log_format>eventchannel</log_format>
+</localfile>
+<localfile>
+  <location>Microsoft-Windows-PowerShell/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
+```
+
+5. Restart the Wazuh agent from elevated PowerShell with `Restart-Service -Name wazuh`. Check the source events in Windows Event Viewer and look for their decoded equivalents in Wazuh.
+
+| Event ID | Channel | Meaning and use |
+| --- | --- | --- |
+| 4624 | Security | Successful logon. Authentication context and a control case for failed-logon correlation. |
+| 4625 | Security | Failed logon. Input for repeated failed-logon detection. |
+| 4104 | Microsoft-Windows-PowerShell/Operational | Script block content. Input for suspicious PowerShell detection. |
+
+The conversation reports Windows authentication ingestion and Script Block Logging as complete. The available screenshot shows a custom PowerShell alert summary. It contains no decoded event detail, so per-event ingestion for 4624, 4625, and 4104 still needs supporting records.
+
+## Custom detections and ATT&CK mappings
+
+| Rule | Purpose | MITRE ATT&CK | Evidence |
+| --- | --- | --- | --- |
+| `100100` | Detect repeated failed Windows logons from 4625 telemetry | [T1110 – Brute Force](https://attack.mitre.org/techniques/T1110/) | Prior conversation reports successful validation. The alert, its input events, and the exact threshold, time window, and correlation fields are unavailable. |
+| `100101` | Detect suspicious PowerShell script execution using 4104 telemetry | [T1059.001 – PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Dashboard screenshot reviewed. It shows one indexed level-10 alert for rule 100101 on December 2, 2026, with the description “Potential suspicious PowerShell script execution detected.” |
+
+The deployed XML for both rules is unavailable. The descriptions capture each rule’s documented purpose. Recover the rules from the manager’s custom rules directory before treating this as a deployable ruleset. The screenshot evidence above is transcribed with agent and manager identifiers omitted.
+
+## Troubleshooting
+
+- **Agent inactive** — check the Windows agent service, enrollment status, manager address, and connectivity to the configured manager ports.
+- **4624 or 4625 missing** — verify effective Audit Logon policy, then confirm the event locally in the Security log. Review the agent’s Security subscription and any XPath exclusions.
+- **4104 missing** — verify effective Script Block Logging policy and check the PowerShell Operational channel. Confirm the channel name and restart the agent after editing its configuration.
+- **Event present but no custom alert** — inspect the manager’s custom rules, decoded field names, parent rule matches, and any frequency or timeframe settings. Use `/var/ossec/bin/wazuh-logtest` to inspect decoding and rule matching.
+- **Manager alert present but absent in the dashboard** — check alert forwarding and indexer health, then confirm the dashboard’s time range, time zone, and active rule or agent filters.
+
+See [Wazuh Windows event collection](https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/configuration.html) and [Wazuh ruleset testing](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html).
+
+
+## Project records
+
+- [Validation and evidence](VALIDATION.md)
+- [Roadmap](ROADMAP.md)
+
