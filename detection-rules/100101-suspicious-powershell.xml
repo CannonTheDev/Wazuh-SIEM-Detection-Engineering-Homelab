@@ -1,0 +1,9 @@
+<group name="local,windows,powershell,">
+  <rule id="100101" level="10">
+    <if_sid>91802</if_sid>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)(Invoke-Expression|FromBase64String)</field>
+    <description>Potential suspicious PowerShell script execution detected.</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+</group>
