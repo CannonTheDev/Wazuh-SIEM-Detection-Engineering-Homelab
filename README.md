@@ -11,7 +11,7 @@ flowchart LR
     D --> E["Wazuh dashboard / Threat Hunting"]
 ```
 
-The lab conversation reports Ubuntu networking, Wazuh installation, and Windows Server 2022 agent deployment as complete. The diagram shows the logical data flow. Component versions, installation flags, and network addresses were unavailable in the record.
+The lab conversation reports Ubuntu networking, Wazuh installation, and Windows Server 2022 agent deployment as complete. The diagram shows the logical data flow. Lab deployment: Ubuntu Server 24.04.5 LTS, Wazuh 4.14.11, VMware NAT, 4 vCPU, 8 GB RAM and 100 GB disk. Private network identifiers omitted.
 
 ## Installation and Windows collection
 
@@ -45,10 +45,10 @@ The conversation reports Windows authentication ingestion and Script Block Loggi
 
 | Rule | Purpose | MITRE ATT&CK | Evidence |
 | --- | --- | --- | --- |
-| `100100` | Detect repeated failed Windows logons from 4625 telemetry | [T1110 – Brute Force](https://attack.mitre.org/techniques/T1110/) | Prior conversation reports successful validation. The alert, its input events, and the exact threshold, time window, and correlation fields are unavailable. |
+| `100100` | Detect repeated failed Windows logons from 4625 telemetry | [T1110 – Brute Force](https://attack.mitre.org/techniques/T1110/) | Prior conversation reports successful validation. Configured for five failures in 60 seconds against the same target account; positive and negative test results are documented in the validation notes. |
 | `100101` | Detect suspicious PowerShell script execution using 4104 telemetry | [T1059.001 – PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Dashboard screenshot reviewed. It shows one indexed level-10 alert for rule 100101 on December 2, 2026, with the description “Potential suspicious PowerShell script execution detected.” |
 
-The deployed XML for both rules is unavailable. The descriptions capture each rule’s documented purpose. Recover the rules from the manager’s custom rules directory before treating this as a deployable ruleset. The screenshot evidence above is transcribed with agent and manager identifiers omitted.
+Custom XML is now included in the detection-rules directory. The rules are transcribed from the lab configuration; compare against the manager before deploying. The screenshot evidence above is transcribed with agent and manager identifiers omitted.
 
 ## Troubleshooting
 
@@ -66,3 +66,17 @@ See [Wazuh Windows event collection](https://documentation.wazuh.com/current/use
 - [Validation and evidence](VALIDATION.md)
 - [Roadmap](ROADMAP.md)
 
+
+## December 2 lab update
+
+| Rule | Detection | Status |
+|---|---|---|
+| [100100](detection-rules/100100-brute-force.xml) | Brute force | Validated in controlled tests |
+| [100101](detection-rules/100101-suspicious-powershell.xml) | PowerShell | Validated in controlled test |
+| [100102](detection-rules/100102-privileged-group-addition.xml) | Privileged group addition (T1098.007) | Final positive test pending |
+| [100103](detection-rules/100103-security-log-clearing-draft.xml) | Security log clearing (T1070.001) | Draft, not confirmed deployed |
+
+- [December 2 progress](docs/2026-12-02-lab-progress.md)
+- [Audit policy and validation matrix](docs/audit-policy-and-validation.md)
+
+Next: validate final 100102 and 100103 safely, evaluate real incident datasets, and complete a SOC investigation report. Original screenshots are not included in this update.
