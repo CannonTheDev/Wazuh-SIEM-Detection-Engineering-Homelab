@@ -1,0 +1,10 @@
+<group name="local,windows,privilege_escalation,">
+  <rule id="100102" level="12">
+    <if_sid>60154,60159,60167</if_sid>
+    <field name="win.system.eventID" type="pcre2">^(4728|4732|4756)$</field>
+    <field name="win.eventdata.targetSid" type="pcre2">^(S-1-5-21-\d+-\d+-\d+-(512|519)|S-1-5-32-544)$</field>
+    <description>Potential privilege escalation: Member added to a privileged Windows security group.</description>
+    <mitre><id>T1098.007</id></mitre>
+    <group>privilege_escalation,</group>
+  </rule>
+</group>
