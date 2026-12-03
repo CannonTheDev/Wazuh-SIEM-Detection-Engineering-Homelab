@@ -1,0 +1,10 @@
+<!-- Proposed only: deployment and validation pending. -->
+<group name="local,windows,defense_evasion,">
+  <rule id="100103" level="12">
+    <if_sid>60117</if_sid>
+    <field name="win.system.eventID">^1102$</field>
+    <description>Potential defense evasion: Windows Security audit log was cleared.</description>
+    <mitre><id>T1070.001</id></mitre>
+    <group>logs_cleared,defense_evasion,</group>
+  </rule>
+</group>
