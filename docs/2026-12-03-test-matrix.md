@@ -9,7 +9,7 @@ These are recorded lab results, not tests rerun during repository maintenance. E
 | 100102 | Before refinement, Domain Admins addition produced built-in 60159 level 12; final custom-rule positive test pending | Ordinary group addition produced 4728 and 60141 level 5 with no initial 100102 | Final positive and regression tests |
 | 100103 | No completed validation available | No completed validation available | Confirm deployment and validate safely |
 | 100104 | December 3 summary reports PowerShell-to-CMD detection validated and tuned from level 10 to 5 | Positive/negative testing reported by owner; case-level commands and outcomes unavailable | Preserve exact XML and paired source-event / alert records |
-| 100105 | December 3 summary reports suspicious utility detection validated at level 12 | Positive/negative testing reported by owner; case-level commands and outcomes unavailable | Preserve exact XML and paired source-event / alert records |
+| 100105 | [Supplied Sysmon Event 1 alert](2026-12-03-rule-100105-evidence.md) confirms level 12 for PowerShell spawning CMD to echo a certutil keyword; this did not execute certutil.exe | No case-level negative-test evidence supplied | Obtain exact XML and negative-test ingestion / zero-hit evidence; broader utility behavior remains untested by this record |
 | Second Windows endpoint / telemetry | Owner reports NAT forwarding, endpoint deployment, PowerShell 4104 and Sysmon Event 1 progress | Detailed per-endpoint control records unavailable | Add sanitized event/alert captures |
 | BlueSky archive integrity | Conversation records matching original and Sandbox SHA256 and size | Network-adapter query returned no adapters per conversation | Extraction and forensic analysis pending |
 
