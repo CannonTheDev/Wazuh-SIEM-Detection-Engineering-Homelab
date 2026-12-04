@@ -1,6 +1,16 @@
 # Wazuh-SIEM-Detection-Engineering-Homelab
 End-to-end cybersecurity detection engineering homelab using Wazuh SIEM, Active Directory, Windows event logs, custom detection rules, incident validation, and false-positive tuning.
 
+## Latest status — December 3, 2026
+
+Second Windows endpoint deployment, VMware NAT forwarding, PowerShell 4104 and Sysmon Event 1 collection are reported complete. Rule 100104 was tuned from level 10 to 5; rule 100105 is reported validated at level 12. BlueSky evidence was acquired and its SHA256 compared successfully in an offline Windows Sandbox; extraction and analysis remain pending.
+
+- [December 3 progress and rule status](docs/2026-12-03-lab-progress.md)
+- [Current test matrix and evidence gaps](docs/2026-12-03-test-matrix.md)
+- [BlueSky evidence acquisition and integrity](docs/bluesky-evidence-acquisition.md)
+
+**Configuration status:** The existing rule XML below is historical. Exact latest `local_rules.xml` for 100100–100105 is awaiting the source file; it has not been reconstructed from summaries. The latest reported 100100 window is 120 seconds and needs retesting; its checked-in historical version uses 60 seconds. Earlier sections and December 2 records are preserved for context.
+
 ## Architecture
 
 ```mermaid
