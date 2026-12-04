@@ -1,5 +1,7 @@
 # Validation and evidence
 
+Latest: [December 3 test matrix](docs/2026-12-03-test-matrix.md). The records below are retained historical evidence. The older audit-policy notes contain additional 100100 negative-test observations; those results apply to the 60-second configuration, not the latest reported 120-second window.
+
 | Case | Expected result | Recorded result |
 | --- | --- | --- |
 | 100100 positive | Generate enough controlled 4625 events to meet the deployed rule’s threshold and observe rule 100100. | Reported pass in the prior conversation. Original event and alert evidence unavailable. |
