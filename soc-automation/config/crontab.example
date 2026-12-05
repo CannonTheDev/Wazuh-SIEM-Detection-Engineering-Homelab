@@ -1,0 +1,5 @@
+# User crontab for SOC_USER; replace the placeholder before installing.
+SHELL=/bin/bash
+PATH=/usr/bin:/bin
+# Runs at minute zero each hour in the cron daemon's configured timezone.
+0 * * * * /bin/bash /home/SOC_USER/SOC-Automation/run_pipeline.sh >> /home/SOC_USER/SOC-Automation/reports/cron.log 2>&1

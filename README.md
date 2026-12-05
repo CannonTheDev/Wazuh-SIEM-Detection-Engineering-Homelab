@@ -102,3 +102,9 @@ See [Wazuh Windows event collection](https://documentation.wazuh.com/current/use
 - [Audit policy and validation matrix](docs/audit-policy-and-validation.md)
 
 Next: validate final 100102 and 100103 safely, evaluate real incident datasets, and complete a SOC investigation report. Original screenshots are not included in this update.
+
+## SOC automation — December 5, 2026
+
+Added [five Python scripts, the snapshot/locking Bash pipeline and deployment examples](soc-automation/README.md). The code is explicitly reconstructed from the available conversation summary, with choices and changes labeled. Historical manual results were 10,981 alerts, 237 high priority, 0 parser errors and approximately 3 seconds. The scheduled 16:00 UTC run exported 237 and completed; see [sanitized evidence](soc-automation/evidence/validation.md) and [separate reconstruction checks](soc-automation/evidence/reconstruction-checks.md).
+
+Repeated processing, untested retention, cron.log growth and no automated remediation remain documented limitations. Existing endpoint work and the separate BlueSky investigation are preserved.

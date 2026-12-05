@@ -1,0 +1,3 @@
+# Replace SOC_USER with the dedicated local account; verify paths on your host.
+# Install using visudo; do not grant a shell, wildcard, Python or write command.
+SOC_USER ALL=(root) NOPASSWD: /usr/bin/cat /var/ossec/logs/alerts/alerts.json
