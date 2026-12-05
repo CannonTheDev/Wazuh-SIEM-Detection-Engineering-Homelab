@@ -17,3 +17,7 @@ The configured Sandbox disabled networking, clipboard redirection, and vGPU; ena
 The planned extracted files were BlueSkyRansomware.evtx and BlueSkyRansomware.pcap. Their presence has not been confirmed. Extraction, Windows event-log analysis, network traffic analysis, incident timeline construction, and validation of custom Wazuh rules against the dataset remain pending. No investigation conclusions are claimed.
 
 Only this sanitized acquisition record is published. The archive, extracted dataset, recovered scripts, private host paths, hostnames, usernames, and IP addresses are excluded.
+
+## December 4 follow-up
+
+The status above is the preserved December 3 acquisition record. EVTX access and initial analysis are now supported by inspected screenshots; 469 events were reported. See the [December 4 investigation](2026-12-04-bluesky-investigation.md) for inventory, SQL findings, UTC timeline, PowerShell findings and proposed detections. PCAP inventory/analysis and extracted-file hashes remain pending. The new report retains the explicitly requested incident source IP and built-in SQL account, while omitting private lab identifiers.

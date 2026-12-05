@@ -1,7 +1,11 @@
 # Wazuh-SIEM-Detection-Engineering-Homelab
 End-to-end cybersecurity detection engineering homelab using Wazuh SIEM, Active Directory, Windows event logs, custom detection rules, incident validation, and false-positive tuning.
 
-## Latest status — December 3, 2026
+## Latest status — December 4, 2026
+
+BlueSky Windows-event analysis now documents 469 reported events, 44 SQL authentication failures targeting `sa` from `87.96.21.84`, four reported successful logins, configuration changes enabling `xp_cmdshell`, and suspicious MSFConsole PowerShell activity. The [December 4 investigation report](docs/2026-12-04-bluesky-investigation.md) separates inspected evidence, reported findings and remaining gaps, and includes the UTC timeline. Rules **100106–100109 remain proposed and unimplemented**; PCAP analysis and ransomware execution confirmation remain pending. No raw challenge files or new screenshots are published.
+
+## Previous status — December 3, 2026
 
 Second Windows endpoint deployment, VMware NAT forwarding, PowerShell 4104 and Sysmon Event 1 collection are reported complete. Rule 100104 was tuned from level 10 to 5; rule 100105 is reported validated at level 12. BlueSky evidence was acquired and its SHA256 compared successfully in an offline Windows Sandbox; extraction and analysis remain pending.
 
