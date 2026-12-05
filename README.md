@@ -1,7 +1,15 @@
 # Wazuh-SIEM-Detection-Engineering-Homelab
-End-to-end cybersecurity detection engineering homelab using Wazuh SIEM, Active Directory, Windows event logs, custom detection rules, incident validation, and false-positive tuning.
+End-to-end cybersecurity detection engineering homelab using Wazuh SIEM, Active Directory, Windows event logs, custom detection rules, controlled validation, and false-positive tuning.
 
-## Latest status — December 4, 2026
+## Latest status — physical endpoint phase complete
+
+The controlled physical endpoint phase for **SOC-LAPTOP-01** is complete. Sysmon Event 1 supports **100104 at level 5** (PowerShell spawning CMD, tuned down from level 10) and **100105 at level 12** (the same process relationship with suspicious utility indicators). Both behaviors map to **T1059.001 — PowerShell** and **T1059.003 — Windows Command Shell**.
+
+Reported dashboard evidence on **December 3, 2026** shows **two level-5 alerts and one level-12 alert**. Positive and negative testing are reported complete, with detailed negative-test evidence and exact deployed XML still outstanding. These are controlled homelab results; **incident dataset validation and production detection accuracy are not established**.
+
+See the [physical endpoint closeout and evidence limitations](docs/physical-endpoint-soc-laptop-01.md).
+
+## Separate BlueSky investigation — December 4, 2026
 
 BlueSky Windows-event analysis now documents 469 reported events, 44 SQL authentication failures targeting `sa` from `87.96.21.84`, four reported successful logins, configuration changes enabling `xp_cmdshell`, and suspicious MSFConsole PowerShell activity. The [December 4 investigation report](docs/2026-12-04-bluesky-investigation.md) separates inspected evidence, reported findings and remaining gaps, and includes the UTC timeline. Rules **100106–100109 remain proposed and unimplemented**; PCAP analysis and ransomware execution confirmation remain pending. No raw challenge files or new screenshots are published.
 

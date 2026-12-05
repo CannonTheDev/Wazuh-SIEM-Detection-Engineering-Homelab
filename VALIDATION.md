@@ -1,5 +1,10 @@
 # Validation and evidence
 
+## Physical endpoint closeout
+
+SOC-LAPTOP-01 is complete for controlled testing. Reported December 3, 2026 dashboard evidence records two rule 100104 alerts at level 5 and one rule 100105 alert at level 12. Both detections use Sysmon Event 1 and map to T1059.001 and T1059.003. See the [phase closeout](docs/physical-endpoint-soc-laptop-01.md) for evidence provenance and controlled-testing limitations. Negative testing is reported complete, but case-level supporting records remain unavailable. No incident dataset validation is claimed; BlueSky remains a separate investigation. The historical records below are preserved.
+
+
 Latest: [December 3 test matrix](docs/2026-12-03-test-matrix.md). The records below are retained historical evidence. The older audit-policy notes contain additional 100100 negative-test observations; those results apply to the 60-second configuration, not the latest reported 120-second window.
 
 | Case | Expected result | Recorded result |
