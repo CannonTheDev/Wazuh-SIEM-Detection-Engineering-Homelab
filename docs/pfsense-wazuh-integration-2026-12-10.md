@@ -27,4 +27,73 @@ Decoder-only baseline matched. Anchored action condition did not match; plain bl
 - Negative test with action pass.
 - Restart manager after validation and verify live rule 100120 alerts and dashboard indexing.
 - Tune broadcast noise; review archive retention and disk usage.
-- Add sanitized screenshots and exact deployed decoder XML.
+- Add earlier firewall hardening, NAT, syslog, packet-capture and ingestion screenshots; their image files were not available through the conversation export used for this update.
+- Add exact deployed decoder XML.
+
+## Sanitized screenshot evidence
+
+Ten original screenshot attachments recovered from **Build Detection Pipeline** are linked below in capture order. The source filenames use 2026-12-10; the chat session occurred on December 9 in America/Chicago. This document retains its existing filename.
+
+Opaque gray pixel redactions permanently remove shell usernames/hostnames, source IP addresses, and full raw-event lines containing local identifiers. PNGs were re-encoded without original metadata; unredacted originals are not included. Rule IDs, decoder names, actions, severity, ports and the generic broadcast destination remain visible. No log text was generated or replaced. Configuration-check screenshots show captured output, not an independently recorded exit status.
+
+### 1. decoder config check
+
+Decoder configuration check; no visible error in the captured output.
+
+![Decoder configuration check; no visible error in the captured output.](../evidence/pfsense-wazuh/2026-12-10/01-decoder-config-check.png)
+
+### 2. partial decoder fields
+
+Partial decoder extraction during troubleshooting; network fields were still missing.
+
+![Partial decoder extraction during troubleshooting; network fields were still missing.](../evidence/pfsense-wazuh/2026-12-10/02-partial-decoder-fields.png)
+
+### 3. combined decoder config check
+
+Combined decoder configuration check; no visible error in the captured output.
+
+![Combined decoder configuration check; no visible error in the captured output.](../evidence/pfsense-wazuh/2026-12-10/03-combined-decoder-config-check.png)
+
+### 4. full decoder fields
+
+Full decoder extraction: action, direction, interface, tracker, protocol, IP fields and ports.
+
+![Full decoder extraction: action, direction, interface, tracker, protocol, IP fields and ports.](../evidence/pfsense-wazuh/2026-12-10/04-full-decoder-fields.png)
+
+### 5. rule config check
+
+Rule configuration check; no visible error in the captured output.
+
+![Rule configuration check; no visible error in the captured output.](../evidence/pfsense-wazuh/2026-12-10/05-rule-config-check.png)
+
+### 6. rule no phase three
+
+Troubleshooting run with decoded fields but no Phase 3 match shown.
+
+![Troubleshooting run with decoded fields but no Phase 3 match shown.](../evidence/pfsense-wazuh/2026-12-10/06-rule-no-phase-three.png)
+
+### 7. anchored action rule
+
+Historical anchored-action rule configuration; this is not the final validated rule.
+
+![Historical anchored-action rule configuration; this is not the final validated rule.](../evidence/pfsense-wazuh/2026-12-10/07-anchored-action-rule.png)
+
+### 8. decoder only rule baseline
+
+Decoder-only baseline: rule 100120, level 5, generic description and alert-to-be-generated.
+
+![Decoder-only baseline: rule 100120, level 5, generic description and alert-to-be-generated.](../evidence/pfsense-wazuh/2026-12-10/08-decoder-only-rule-baseline.png)
+
+### 9. action condition no match
+
+Action-condition troubleshooting: decoding succeeded, but no Phase 3 match shown.
+
+![Action-condition troubleshooting: decoding succeeded, but no Phase 3 match shown.](../evidence/pfsense-wazuh/2026-12-10/09-action-condition-no-match.png)
+
+### 10. rule 100120 positive
+
+Final positive offline test: rule 100120, level 5, blocked-traffic description and alert-to-be-generated.
+
+![Final positive offline test: rule 100120, level 5, blocked-traffic description and alert-to-be-generated.](../evidence/pfsense-wazuh/2026-12-10/10-rule-100120-positive.png)
+
+These screenshots document decoder/rule development and an offline positive test. They do not establish a passing negative test, live rule 100120 alert generation, or dashboard indexing. Earlier firewall/NAT/ingestion screenshots remain pending attachment recovery.
