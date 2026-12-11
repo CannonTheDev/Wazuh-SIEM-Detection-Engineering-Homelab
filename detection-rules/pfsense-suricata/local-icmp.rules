@@ -1,0 +1,2 @@
+# Replace both documentation addresses with the authorized lab endpoints.
+alert icmp 192.0.2.123 any -> 192.0.2.160 any (msg:"SOC LAB - ICMP Echo Request Detection"; itype:8; sid:1000001; rev:1;)

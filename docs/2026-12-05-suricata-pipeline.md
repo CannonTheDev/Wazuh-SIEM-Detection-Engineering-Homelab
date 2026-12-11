@@ -10,7 +10,7 @@ The original full pipeline runner and priority script are not present in this so
 
 ## Setup record and configuration boundaries
 
-The user reports Suricata **7.0.3**, ET Open rules, and troubleshooting capture from the incorrect **eth0** interface to **ens33**. The attached decoded events independently show ens33 and /var/log/suricata/eve.json. The source-chat summary reports **53,608 rules loaded**; the original startup output is unavailable here.
+The user reports Suricata **7.0.3**, ET Open rules, and troubleshooting capture from the incorrect **eth0** interface to **ens33**. The attached decoded events independently show ens33 and /var/log/suricata/eve.json. The source-chat summary reports **53,608 rules loaded**. A [recovered startup capture](../evidence/suricata/2026-12-05-ubuntu-wazuh/eve-output-check.png) shows output initialization and a local SID 1000001 check.
 
 Preserve the installed package/version record, identify the actual interface with ip link, and verify the active service capture arguments and the matching interface in suricata.yaml. Do not assume editing one capture backend changes a service using another backend. HOME_NET must describe the authorized monitored network. The following documentation-only example replaces the real subnet:
 
@@ -43,7 +43,7 @@ Wazuh EVE collection reference fragment (reconstructed from the observed file pa
 
 ## Sanitized validation evidence
 
-These are selected text facts from the supplied transcript and attached decoded events, not newly executed lab tests. No raw events, screenshots, addresses, personal usernames, internal hostnames or file hashes are included.
+These are selected text facts from the supplied transcript and attached decoded events, not newly executed lab tests. [Redacted screenshots](../evidence/suricata/2026-12-05-ubuntu-wazuh/) show service troubleshooting, EVE collection, and local alert validation.
 
 | Check | Result | Evidence |
 | --- | --- | --- |

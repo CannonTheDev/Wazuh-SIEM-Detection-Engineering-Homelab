@@ -1,0 +1,1 @@
+1 2026-12-11T16:55:10.904702-06:00 pfsense.example.test suricata 91601 - - [1:1000001:1] SOC LAB - ICMP Echo Request Detection [Classification: (null)] [Priority: 3] {ICMP} 192.0.2.123:8 -> 192.0.2.160:0

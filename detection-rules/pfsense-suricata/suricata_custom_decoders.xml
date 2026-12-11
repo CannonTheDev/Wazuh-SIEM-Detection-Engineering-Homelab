@@ -1,0 +1,9 @@
+<decoder name="suricata-pfsense">
+  <prematch type="pcre2">suricata\s+\d+\s+-\s+-\s+\[\d+:\d+:\d+\]</prematch>
+</decoder>
+
+<decoder name="suricata-pfsense">
+  <parent>suricata-pfsense</parent>
+  <regex type="pcre2">\[(\d+):(\d+):(\d+)\]\s+(.*?)\s+\[Classification:\s*(.*?)\]\s+\[Priority:\s*(\d+)\]\s+\{(\w+)\}\s+(\S+):(\d+)\s+->\s+(\S+):(\d+)</regex>
+  <order>suricata.gid,suricata.sid,suricata.rev,suricata.signature,suricata.classification,suricata.priority,protocol,srcip,srcport,dstip,dstport</order>
+</decoder>

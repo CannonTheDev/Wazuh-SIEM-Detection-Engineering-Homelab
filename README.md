@@ -8,7 +8,7 @@ The screenshots below document pfSense deployment, firewall log ingestion into W
 | Evidence | What the screenshots show |
 | --- | --- |
 | [pfSense screenshots](evidence/pfsense-wazuh/) | [Initial VM installation](evidence/pfsense-wazuh/2026-12-05-installation/), [firewall deployment and WAN setup](evidence/pfsense-wazuh/2026-12-07-deployment/), and [Wazuh syslog ingestion, decoder results, dashboard alerts, and controlled rule tests](evidence/pfsense-wazuh/2026-12-10/). |
-| [Suricata screenshots](evidence/suricata/) | Suricata running on the pfSense WAN interface with IDS blocking disabled. The linked Ubuntu write-up covers EVE JSON collection and the controlled ICMP signature test. |
+| [Suricata screenshots](evidence/suricata/) | [pfSense setup and live Wazuh validation](evidence/suricata/2026-12-11-pfsense-wazuh/) and [Ubuntu EVE JSON collection and validation](evidence/suricata/2026-12-05-ubuntu-wazuh/). |
 
 ![Wazuh dashboard showing pfSense firewall rule 100121 alerts](evidence/pfsense-wazuh/2026-12-10/51-rule-100121-dashboard.png)
 
@@ -16,7 +16,15 @@ The screenshots below document pfSense deployment, firewall log ingestion into W
 
 The pfSense evidence includes live alerts for rules `100120` and `100121` and controlled Logtest results for correlation rule `100122`. Live validation of `100122` remains pending. See the [pfSense validation notes](docs/pfsense-correlation-validation-2026-12-10.md) and the [Ubuntu Suricata and Wazuh pipeline write-up](docs/2026-12-05-suricata-pipeline.md).
 
-## Latest status — physical endpoint phase complete
+## December 11 detection pipeline closeout
+
+On the pfSense WAN interface, Suricata in IDS mode inspected controlled ICMP echo requests. Wazuh received the forwarded syslog, extracted the Suricata fields, and indexed **five live level-3 alerts** for rule `100131`. After enabling JA3/JA3S fingerprinting and the PostgreSQL parser, the Suricata startup log recorded **30,485 rules loaded, zero failed and zero skipped**.
+
+[Pipeline configuration and validation](docs/2026-12-11-pfsense-suricata-pipeline.md) · [Detection files](detection-rules/pfsense-suricata/) · [Screenshot index](evidence/suricata/2026-12-11-pfsense-wazuh/README.md)
+
+![Wazuh Threat Hunting shows five live alerts for rule 100131](evidence/suricata/2026-12-11-pfsense-wazuh/16-wazuh-five-live-alerts.png)
+
+## Physical endpoint phase complete
 
 The controlled physical endpoint phase for **SOC-LAPTOP-01** is complete. Sysmon Event 1 supports **100104 at level 5** (PowerShell spawning CMD, tuned down from level 10) and **100105 at level 12** (the same process relationship with suspicious utility indicators). Both behaviors map to **T1059.001 — PowerShell** and **T1059.003 — Windows Command Shell**.
 
@@ -44,6 +52,8 @@ Second Windows endpoint deployment, VMware NAT forwarding, PowerShell 4104 and S
 flowchart LR
     A["Windows Server 2022 / Active Directory"] --> B["Wazuh Windows agent"]
     B --> C["Wazuh manager on Ubuntu"]
+    F["pfSense WAN / Suricata IDS"] -->|"Suricata alert syslog"| C
+    G["Ubuntu Suricata sensor"] -->|"Local EVE JSON collection"| C
     C --> D["Wazuh indexer"]
     D --> E["Wazuh dashboard / Threat Hunting"]
 ```

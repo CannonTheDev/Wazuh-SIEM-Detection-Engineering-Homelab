@@ -1,0 +1,13 @@
+<group name="local,suricata,ids,network_security,">
+  <rule id="100130" level="5">
+    <decoded_as>suricata-pfsense</decoded_as>
+    <description>Suricata IDS: $(suricata.signature)</description>
+  </rule>
+
+  <rule id="100131" level="3">
+    <if_sid>100130</if_sid>
+    <field name="suricata.sid">^1000001$</field>
+    <description>SOC LAB: Controlled ICMP detection from $(srcip) to $(dstip)</description>
+    <group>icmp_detection,lab_validation,</group>
+  </rule>
+</group>
