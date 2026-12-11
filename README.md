@@ -1,6 +1,21 @@
 # Wazuh-SIEM-Detection-Engineering-Homelab
 End-to-end cybersecurity detection engineering homelab using Wazuh SIEM, Active Directory, Windows event logs, custom detection rules, controlled validation, and false-positive tuning.
 
+## Network security homelab screenshots
+
+The screenshots below document pfSense deployment, firewall log ingestion into Wazuh, and two Suricata lab deployments. Network addresses, host identifiers and account details are masked where they appeared in the source captures.
+
+| Evidence | What the screenshots show |
+| --- | --- |
+| [pfSense screenshots](evidence/pfsense-wazuh/) | [Initial VM installation](evidence/pfsense-wazuh/2026-12-05-installation/), [firewall deployment and WAN setup](evidence/pfsense-wazuh/2026-12-07-deployment/), and [Wazuh syslog ingestion, decoder results, dashboard alerts, and controlled rule tests](evidence/pfsense-wazuh/2026-12-10/). |
+| [Suricata screenshots](evidence/suricata/) | Suricata running on the pfSense WAN interface with IDS blocking disabled. The linked Ubuntu write-up covers EVE JSON collection and the controlled ICMP signature test. |
+
+![Wazuh dashboard showing pfSense firewall rule 100121 alerts](evidence/pfsense-wazuh/2026-12-10/51-rule-100121-dashboard.png)
+
+![Suricata running on the pfSense WAN interface with blocking disabled](evidence/suricata/07-wan-ids-running.png)
+
+The pfSense evidence includes live alerts for rules `100120` and `100121` and controlled Logtest results for correlation rule `100122`. Live validation of `100122` remains pending. See the [pfSense validation notes](docs/pfsense-correlation-validation-2026-12-10.md) and the [Ubuntu Suricata and Wazuh pipeline write-up](docs/2026-12-05-suricata-pipeline.md).
+
 ## Latest status — physical endpoint phase complete
 
 The controlled physical endpoint phase for **SOC-LAPTOP-01** is complete. Sysmon Event 1 supports **100104 at level 5** (PowerShell spawning CMD, tuned down from level 10) and **100105 at level 12** (the same process relationship with suspicious utility indicators). Both behaviors map to **T1059.001 — PowerShell** and **T1059.003 — Windows Command Shell**.
